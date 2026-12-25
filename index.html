@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扩增子插件市场源 · Amplicon Marketplace</title>
+<style>
+  :root{ --bg:#f6f8fb; --card:#fff; --ink:#1c2530; --mut:#5d6b7a; --line:#e3e9f0; --accent:#1f6feb; --code:#f2f5f9; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:48px 24px 72px}
+  header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:32px}
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:28px;margin:8px 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--mut);margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 1px 2px rgba(20,40,80,.04)}
+  h2{font-size:17px;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:600;width:150px}
+  tr:last-child td,tr:last-child th{border-bottom:0}
+  code,.code{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#0b3d91;word-break:break-all}
+  pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#0b3d91;margin:0}
+  ul{margin:0;padding-left:20px}
+  li{margin:6px 0}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .links{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:10px 16px;background:#fff;font-weight:600;font-size:14px}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#1a5fd0;text-decoration:none}
+  .note{color:var(--mut);font-size:13px;margin-top:12px}
+  footer{color:var(--mut);font-size:12px;text-align:center;margin-top:36px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Plugin Marketplace Source</div>
+    <h1>扩增子插件市场源</h1>
+    <p class="sub">Amplicon Variant Suite · 可添加的 URL 插件市场源（Agent Plugins 规范）</p>
+  </header>
+
+  <div class="card">
+    <h2>包含插件</h2>
+    <table>
+      <tr><th>名称</th><td><code>amplicon-variant-suite</code></td></tr>
+      <tr><th>显示名</th><td>扩增子变异分析套件 / Amplicon Variant Suite</td></tr>
+      <tr><th>版本</th><td>1.1.2</td></tr>
+      <tr><th>说明</th><td>扩增子测序端到端变异分析与可视化报告，附带可插拔分析模块框架与独立维护入口</td></tr>
+      <tr><th>技能</th><td>amplicon-variant-report（运行入口）、amplicon-variant-devkit（维护/扩展入口）</td></tr>
+      <tr><th>依赖</th><td>无连接器、无 CLI、无需授权</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>市场源文件</h2>
+    <div class="links">
+      <a class="btn primary" href=".codebuddy-plugin/marketplace.json">marketplace.json（市场清单）</a>
+      <a class="btn" href="amplicon-marketplace.zip">下载完整市场源 zip</a>
+      <a class="btn" href="amplicon-variant-suite/">浏览插件目录</a>
+    </div>
+    <p class="note">清单中 <code>source</code> 为相对路径 <code>./amplicon-variant-suite</code>，与插件目录同级，符合本地目录型市场源结构。</p>
+  </div>
+
+  <div class="card">
+    <h2>如何添加这个市场源</h2>
+    <p>客户端的 <code>addPluginMarketplace(url, name)</code> 会把市场源登记到云端接口 <code>POST /console/as/marketplace/sources</code>：<code>http</code> 开头的地址记为 <code>source_type=url</code>，否则记为 <code>github</code>。该接口需要账号登录态。</p>
+    <pre>市场清单路径：/.codebuddy-plugin/marketplace.json
+插件源路径  ：./amplicon-variant-suite</pre>
+    <p style="margin-top:14px"><strong>正式市场源：</strong><a href="https://github.com/CHROYON/amplicon-marketplace">github.com/CHROYON/amplicon-marketplace</a>（public，默认分支 main）。已保留 <code>.codebuddy-plugin/marketplace.json</code> 与 <code>amplicon-variant-suite/</code> 同级结构，可直接作为 GitHub 市场源添加。</p>
+    <pre>插件管理里添加市场源时填入：CHROYON/amplicon-marketplace
+（不带 https://，客户端才会记为 source_type=github）</pre>
+    <p class="note">注意：本页属于「应用发布」分享链接，访问需带 <code>sharecode</code> 参数，裸路径会返回 403「链接不完整」，因此它适合人工浏览与核对，正式分发请用上面的 GitHub 仓库；压缩包下载受平台 WAF 拦截。</p>
+  </div>
+
+  <div class="card">
+    <h2>使用方式</h2>
+    <ul>
+      <li>告诉助手测序数据路径（FASTQ 目录/文件，或已有比对结果 SAM/BAM/coverage.tsv）与参考序列 FASTA，即可自动完成比对、逐位点计数、变异检测与可视化报告。</li>
+      <li>需要新增分析功能时，走维护入口 <code>amplicon-variant-devkit</code>，或在其脚本目录下用 <code>new_module.py</code> 生成模块骨架并注册到 <code>modules.json</code>。</li>
+    </ul>
+  </div>
+
+  <footer>amplicon-marketplace · 生成于 WorkBuddy 工作区，供插件市场源分发使用</footer>
+</div>
+</body>
+</html>

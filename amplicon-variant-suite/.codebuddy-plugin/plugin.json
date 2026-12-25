@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "amplicon-variant-suite",
+  "version": "1.1.2",
+  "description": "扩增子测序端到端变异分析与可视化报告，附带可插拔分析模块框架与独立维护入口。",
+  "author": {
+    "name": "Administrator"
+  },
+  "keywords": [
+    "amplicon",
+    "NGS",
+    "variant",
+    "bioinformatics",
+    "扩增子",
+    "变异分析",
+    "可视化"
+  ],
+  "extensions": {
+    "ai.workbuddy": {
+      "schemaVersion": "1.0.0",
+      "display": {
+        "displayName": {
+          "zh": "扩增子变异分析套件",
+          "en": "Amplicon Variant Suite"
+        },
+        "description": {
+          "zh": "给数据路径与参考序列，自动完成比对、逐位点计数与聚焦区间可视化；内置可插拔分析模块与独立维护入口，新分析功能可随时扩展。",
+          "en": "End-to-end amplicon variant analysis and visualization from raw data plus a reference FASTA, with a pluggable analysis-module framework and a dedicated maintenance entry point for adding new analyses."
+        }
+      }
+    }
+  }
+}

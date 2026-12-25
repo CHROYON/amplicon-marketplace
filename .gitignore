@@ -1,0 +1,31 @@
+# 分发产物不入库（市场源只需源码 + 清单）
+dist/
+*.zip
+.DS_Store
+Thumbs.db
+
+# 本地隐私签名规则（含项目特定签名，禁止随仓库分发）
+.privacy_signatures.json
+
+# Python 运行缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 防御性规则：测序数据与分析结果一律不入库
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sam
+*.bam
+*.cram
+*.bai
+*.vcf
+*.fasta
+*.fa
+*.fna
+*.ab1
+*.coverage.tsv
+*.focus.tsv
+*.variantFrq.txt

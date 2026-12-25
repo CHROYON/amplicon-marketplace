@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "note": "功能注册表：控制执行顺序、启停与说明。analysis_modules/ 下未在此登记的非下划线 .py 文件会被 pipeline.py 自动发现并追加执行。",
+  "modules": [
+    {
+      "id": "align_count",
+      "file": "analysis_modules/01_align_count.py",
+      "desc": "比对 FASTQ 并逐位点计数（产出 coverage.tsv）；未提供 --fq 时跳过",
+      "enabled": true
+    },
+    {
+      "id": "focus_report",
+      "file": "analysis_modules/02_focus_report.py",
+      "desc": "聚焦区间碱基热图 / indel 折线图 / 关注位点跨样本非参考碱基频率放大图",
+      "enabled": true
+    }
+  ]
+}
