@@ -67,6 +67,10 @@ CI 会在 push / PR 上自动执行隐私检查、Python 语法编译与版本�
 
 修改插件内容后必须提升 `amplicon-variant-suite/.codebuddy-plugin/plugin.json` 的 `version`，否则客户端更新不生效；同步更新 `.codebuddy-plugin/marketplace.json`、`dist/marketplace.json`、技能 `SKILL.md` 与 `index.html` 中的版本号。变更记录见 [CHANGELOG.md](CHANGELOG.md)，扩展规范见 `amplicon-variant-suite/skills/amplicon-variant-devkit/references/extend-guide.md`。
 
+## 跨 agent 接入（MCP）
+
+同一套分析能力的 MCP 接入层在独立仓库 [CHROYON/amplicon-mcp](https://github.com/CHROYON/amplicon-mcp)，可让 WorkBuddy、Claude、Cursor、Cline、Codex、DSH、豆包工作台共用。当前 0.1.0 提供 `print-config` 客户端配置生成器（7 客户端 × stdio / 本地 loopback HTTP），MCP server 本体属后续里程碑。两个仓库版本各自独立演进。
+
 ## License
 
 [MIT](LICENSE) © 2026 CHROYON
